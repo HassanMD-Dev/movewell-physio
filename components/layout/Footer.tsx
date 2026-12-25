@@ -6,12 +6,11 @@ import {
   Activity,
   ArrowUpRight,
   MapPin,
-  Mail,
-  Phone,
   ArrowRight,
   Share2,
   Globe,
   MessageCircle,
+  Clock3,
 } from "lucide-react";
 
 const quickLinks = [
@@ -161,15 +160,16 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact */}
+          {/* Contact & Opening Hours */}
           <div>
             <h3 className="text-sm font-extrabold text-white">
               Get in Touch
             </h3>
 
-            <div className="mt-6 space-y-5">
+            <div className="mt-6 space-y-6">
               <div className="flex items-start gap-3">
                 <MapPin size={18} className="mt-0.5 shrink-0 text-[#B7E26B]" />
+
                 <p className="text-sm leading-6 text-[#D1E2DD]">
                   Islington,
                   <br />
@@ -177,21 +177,19 @@ export default function Footer() {
                 </p>
               </div>
 
-              <a
-                href="mailto:hello@movewell.example"
-                className="flex items-center gap-3 text-sm text-[#D1E2DD] transition-colors hover:text-[#B7E26B]"
-              >
-                <Mail size={17} className="shrink-0 text-[#B7E26B]" />
-                Email the clinic
-              </a>
+              <div className="flex items-start gap-3">
+                <Clock3 size={18} className="mt-0.5 shrink-0 text-[#B7E26B]" />
 
-              <a
-                href="tel:+440000000000"
-                className="flex items-center gap-3 text-sm text-[#D1E2DD] transition-colors hover:text-[#B7E26B]"
-              >
-                <Phone size={17} className="shrink-0 text-[#B7E26B]" />
-                Contact the clinic
-              </a>
+                <div>
+                  <p className="text-sm font-semibold text-white">
+                    Opening Hours
+                  </p>
+
+                  <p className="mt-2 text-sm leading-6 text-[#D1E2DD]">
+                    Monday – Saturday
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </motion.div>

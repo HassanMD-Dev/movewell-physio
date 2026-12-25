@@ -1,6 +1,13 @@
+
 # MoveWell Physiotherapy
 
 A modern, responsive landing page for a sports physiotherapy clinic based in Islington, London. Designed to help runners, gym enthusiasts, and active individuals understand their injuries and take the next step towards recovery.
+
+## Live Demo
+
+**Website:** https://movewell-physio-kappa.vercel.app/
+
+**GitHub Repository:** https://github.com/HassanMD-Dev/movewell-physio/
 
 ## Overview
 
@@ -8,15 +15,18 @@ MoveWell is a clean, user-focused website concept built with a clinical yet ener
 
 ## Features
 
-- Modern floating navigation with mobile menu
+- Modern floating navigation with responsive mobile menu
 - Responsive hero section with clear calls to action
 - Sports injury and condition overview
 - Step-by-step assessment process
-- Team and patient testimonial sections
+- Team profiles and patient testimonial sections
 - Interactive FAQ accordion
 - Appointment request form with frontend validation
+- Preferred appointment day selection
+- Required consent checkbox
+- Inline form validation and accessible error states
 - Animated UI elements and smooth transitions
-- Responsive footer with navigation and contact information
+- Responsive footer with navigation and opening hours
 
 ## Tech Stack
 
@@ -28,25 +38,25 @@ MoveWell is a clean, user-focused website concept built with a clinical yet ener
 
 ## Getting Started
 
-Clone the repository:
+### Clone the repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/movewell-physio.git
+git clone https://github.com/HassanMD-Dev/movewell-physio.git
 ```
 
-Navigate to the project directory:
+### Navigate to the project directory
 
 ```bash
 cd movewell-physio
 ```
 
-Install dependencies:
+### Install dependencies
 
 ```bash
 npm install
 ```
 
-Start the development server:
+### Start the development server
 
 ```bash
 npm run dev
@@ -81,16 +91,28 @@ movewell-physio/
 
 ## Booking Form
 
-The appointment request form currently operates on the frontend only. It includes basic form validation and a success state but does not submit data to a backend or create actual appointments.
+The appointment request form currently operates on the frontend only. It includes:
+
+- Required field validation
+- Preferred appointment day selection
+- Consent checkbox validation
+- Inline validation messages
+- A success state after valid submission
+
+The form does not currently submit information to a backend or create actual appointments.
 
 ## Project Status
 
-Frontend development completed. Deployment, performance testing, and final content verification are the next steps.
+**Status: Frontend completed and deployed.**
+
+Live deployment is available on Vercel:
+
+https://movewell-physio-kappa.vercel.app/
 
 ## Disclaimer
 
-This is a website concept developed for portfolio and demonstration purposes. Clinic contact details, staff information, and testimonials should be verified and replaced with authentic information before production use.
+This is a website concept developed for portfolio and demonstration purposes. Staff profiles, testimonials, clinic contact details, opening hours, and healthcare-related claims should be verified and replaced with authentic information before production use.
 
 ---
 
-**Built with Next.js, Tailwind CSS, and Framer Motion.**
+**Built with Next.js, Tailwind CSS, TypeScript, and Framer Motion.**

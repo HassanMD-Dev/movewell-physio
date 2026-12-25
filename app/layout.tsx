@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { Manrope, Inter } from "next/font/google";
 import "./globals.css";
+import ScrollToTop from "@/components/layout/ScrollToTop";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -16,9 +17,39 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "MoveWell Physiotherapy | Sports Injury Specialists",
+  metadataBase: new URL("https://movewell-physio-kappa.vercel.app"),
+
+  title: {
+    default: "MoveWell Physiotherapy | Sports Injury Specialists",
+    template: "%s | MoveWell Physiotherapy",
+  },
+
   description:
-    "Expert sports physiotherapy and injury assessments in Islington, London. Move better, recover stronger.",
+    "Sports physiotherapy and injury assessments in Islington, London. Get personalised guidance to move better and recover stronger.",
+
+  applicationName: "MoveWell Physiotherapy",
+
+  openGraph: {
+    title: "MoveWell Physiotherapy | Sports Injury Specialists",
+    description:
+      "Sports physiotherapy and injury assessments in Islington, London. Move better, recover stronger.",
+    url: "https://movewell-physio-kappa.vercel.app/",
+    siteName: "MoveWell Physiotherapy",
+    locale: "en_GB",
+    type: "website",
+  },
+
+  twitter: {
+    card: "summary",
+    title: "MoveWell Physiotherapy | Sports Injury Specialists",
+    description:
+      "Sports physiotherapy and injury assessments in Islington, London.",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
@@ -29,6 +60,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${manrope.variable} ${inter.variable}`}>
+        <ScrollToTop />
         {children}
       </body>
     </html>

@@ -5,7 +5,6 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
-  CalendarCheck,
   Clock3,
   MapPin,
   CheckCircle2,
@@ -13,16 +12,28 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-const initialForm = {
+interface FormState {
+  fullName: string;
+  email: string;
+  phone: string;
+  reason: string;
+  preferredDay: string;
+  message: string;
+  consent: boolean;
+}
+
+const initialForm: FormState = {
   fullName: "",
   email: "",
   phone: "",
   reason: "",
+  preferredDay: "",
   message: "",
+  consent: false,
 };
 
 export default function Booking() {
-  const [form, setForm] = useState(initialForm);
+  const [form, setForm] = useState<FormState>(initialForm);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -32,9 +43,14 @@ export default function Booking() {
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
     >
   ) => {
-    const { name, value } = e.target;
+    const { name, value, type } = e.target;
 
-    setForm((prev) => ({ ...prev, [name]: value }));
+    if (type === "checkbox") {
+      const checked = (e.target as HTMLInputElement).checked;
+      setForm((prev) => ({ ...prev, [name]: checked }));
+    } else {
+      setForm((prev) => ({ ...prev, [name]: value }));
+    }
 
     setErrors((prev) => ({
       ...prev,
@@ -63,6 +79,15 @@ export default function Booking() {
 
     if (!form.reason) {
       newErrors.reason = "Please select an assessment reason.";
+    }
+
+    if (!form.preferredDay) {
+      newErrors.preferredDay = "Please select your preferred day.";
+    }
+
+    if (!form.consent) {
+      newErrors.consent =
+        "Please confirm your consent before submitting.";
     }
 
     return newErrors;
@@ -97,7 +122,7 @@ export default function Booking() {
   return (
     <section
       id="booking"
-      className="relative overflow-hidden bg-[#0E4F4A] px-5 py-24 sm:px-8 lg:px-12 lg:py-32"
+      className="relative overflow-hidden bg-[#0E4F4A] px-5 pt-16 pb-24 sm:px-8 sm:pt-20 sm:pb-28 lg:px-12 lg:py-32"
     >
       {/* Background decoration */}
       <div className="pointer-events-none absolute -right-40 -top-40 h-[450px] w-[450px] rounded-full border border-white/[0.07]" />
@@ -105,7 +130,6 @@ export default function Booking() {
       <div className="pointer-events-none absolute -bottom-40 -left-40 h-[400px] w-[400px] rounded-full bg-[#B7E26B]/[0.05] blur-3xl" />
 
       <div className="relative mx-auto grid max-w-7xl items-start gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-
         {/* Left content */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
@@ -129,7 +153,6 @@ export default function Booking() {
             your enquiry to understand your needs and discuss the next step.
           </p>
 
-          {/* Information points */}
           <div className="mt-10 space-y-6">
             <div className="flex items-start gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#B7E26B]">
@@ -191,7 +214,7 @@ export default function Booking() {
           whileInView={{ opacity: 1, x: 0, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.7 }}
-          className="rounded-3xl bg-white p-6 shadow-[0_25px_70px_rgba(0,0,0,0.16)] sm:p-9 lg:p-10"
+          className="rounded-3xl bg-white p-6 pb-10 shadow-[0_25px_70px_rgba(0,0,0,0.16)] sm:p-9 sm:pb-12 lg:p-10"
         >
           <AnimatePresence mode="wait">
             {isSuccess ? (
@@ -248,10 +271,7 @@ export default function Booking() {
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   {/* Full name */}
                   <div>
-                    <label
-                      htmlFor="fullName"
-                      className="mb-2 block text-sm font-bold text-[#173D39]"
-                    >
+                    <label htmlFor="fullName" className="mb-2 block text-sm font-bold text-[#173D39]">
                       Full name <span className="text-red-500">*</span>
                     </label>
 
@@ -277,13 +297,10 @@ export default function Booking() {
                     )}
                   </div>
 
-                  {/* Email + Phone */}
+                  {/* Email and phone */}
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
-                      <label
-                        htmlFor="email"
-                        className="mb-2 block text-sm font-bold text-[#173D39]"
-                      >
+                      <label htmlFor="email" className="mb-2 block text-sm font-bold text-[#173D39]">
                         Email address <span className="text-red-500">*</span>
                       </label>
 
@@ -310,10 +327,7 @@ export default function Booking() {
                     </div>
 
                     <div>
-                      <label
-                        htmlFor="phone"
-                        className="mb-2 block text-sm font-bold text-[#173D39]"
-                      >
+                      <label htmlFor="phone" className="mb-2 block text-sm font-bold text-[#173D39]">
                         Phone number <span className="text-red-500">*</span>
                       </label>
 
@@ -340,12 +354,9 @@ export default function Booking() {
                     </div>
                   </div>
 
-                  {/* Reason */}
+                  {/* Assessment reason */}
                   <div>
-                    <label
-                      htmlFor="reason"
-                      className="mb-2 block text-sm font-bold text-[#173D39]"
-                    >
+                    <label htmlFor="reason" className="mb-2 block text-sm font-bold text-[#173D39]">
                       What brings you here? <span className="text-red-500">*</span>
                     </label>
 
@@ -377,12 +388,42 @@ export default function Booking() {
                     )}
                   </div>
 
-                  {/* Message */}
+                  {/* Preferred day */}
                   <div>
-                    <label
-                      htmlFor="message"
-                      className="mb-2 block text-sm font-bold text-[#173D39]"
+                    <label htmlFor="preferredDay" className="mb-2 block text-sm font-bold text-[#173D39]">
+                      Preferred day <span className="text-red-500">*</span>
+                    </label>
+
+                    <select
+                      id="preferredDay"
+                      name="preferredDay"
+                      value={form.preferredDay}
+                      onChange={handleChange}
+                      aria-invalid={!!errors.preferredDay}
+                      aria-describedby={errors.preferredDay ? "preferredDay-error" : undefined}
+                      className={`w-full appearance-none rounded-xl border bg-[#F7F5EF]/60 px-4 py-3.5 text-sm text-[#173D39] outline-none transition focus:border-[#0E4F4A] focus:ring-4 focus:ring-[#0E4F4A]/10 ${
+                        errors.preferredDay ? "border-red-400" : "border-[#173D39]/10"
+                      }`}
                     >
+                      <option value="">Choose your preferred day</option>
+                      <option value="Monday">Monday</option>
+                      <option value="Tuesday">Tuesday</option>
+                      <option value="Wednesday">Wednesday</option>
+                      <option value="Thursday">Thursday</option>
+                      <option value="Friday">Friday</option>
+                      <option value="Saturday">Saturday</option>
+                    </select>
+
+                    {errors.preferredDay && (
+                      <p id="preferredDay-error" role="alert" className="mt-2 text-xs text-red-500">
+                        {errors.preferredDay}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Optional message */}
+                  <div>
+                    <label htmlFor="message" className="mb-2 block text-sm font-bold text-[#173D39]">
                       Tell us a little more{" "}
                       <span className="font-normal text-[#64736F]">(optional)</span>
                     </label>
@@ -397,6 +438,41 @@ export default function Booking() {
                       placeholder="Briefly describe what's bothering you..."
                       className="w-full resize-none rounded-xl border border-[#173D39]/10 bg-[#F7F5EF]/60 px-4 py-3.5 text-sm text-[#173D39] outline-none transition placeholder:text-[#64736F]/60 focus:border-[#0E4F4A] focus:ring-4 focus:ring-[#0E4F4A]/10"
                     />
+                  </div>
+
+                  {/* Required consent */}
+                  <div>
+                    <label
+                      htmlFor="consent"
+                      className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#173D39]/10 bg-[#F7F5EF]/50 p-4"
+                    >
+                      <input
+                        id="consent"
+                        name="consent"
+                        type="checkbox"
+                        checked={form.consent}
+                        onChange={handleChange}
+                        aria-invalid={!!errors.consent}
+                        aria-describedby={errors.consent ? "consent-error" : "consent-description"}
+                        className="mt-1 h-4 w-4 shrink-0 accent-[#0E4F4A]"
+                      />
+
+                      <span className="text-xs leading-6 text-[#64736F]">
+                        I agree that MoveWell Physiotherapy may use the
+                        information I provide to respond to my enquiry.
+                        <span className="ml-1 font-bold text-red-500">*</span>
+                      </span>
+                    </label>
+
+                    {errors.consent ? (
+                      <p id="consent-error" role="alert" className="mt-2 text-xs text-red-500">
+                        {errors.consent}
+                      </p>
+                    ) : (
+                      <p id="consent-description" className="mt-2 text-xs text-[#64736F]">
+                        Required before submitting this enquiry.
+                      </p>
+                    )}
                   </div>
 
                   {/* Submit */}

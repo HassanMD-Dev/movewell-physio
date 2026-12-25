@@ -13,19 +13,19 @@ import { motion } from "framer-motion";
 
 const trustPoints = [
   {
+    icon: ShieldCheck,
+    title: "HCPC-registered",
+    description: "Qualified physiotherapists",
+  },
+  {
+    icon: CalendarCheck,
+    title: "Same-week appointments",
+    description: "Get started without a long wait",
+  },
+  {
     icon: Clock3,
     title: "45 minutes",
     description: "Dedicated assessment",
-  },
-  {
-    icon: ClipboardCheck,
-    title: "Personalised plan",
-    description: "Clear recovery guidance",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Sports injury focus",
-    description: "Movement-led approach",
   },
 ];
 
@@ -55,15 +55,10 @@ const itemVariants = {
 
 export default function Hero() {
   return (
-    <section
-      id="home"
-      className="overflow-hidden bg-[#F7F5EF]"
-    >
+    <section id="home" className="overflow-hidden bg-[#F7F5EF]">
       <div className="mx-auto max-w-[1440px] px-5 pb-12 pt-10 sm:px-8 sm:pb-16 sm:pt-14 lg:px-16 lg:pb-20 lg:pt-20">
-
         {/* MAIN HERO GRID */}
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-
           {/* LEFT CONTENT */}
           <motion.div
             variants={containerVariants}
@@ -134,7 +129,7 @@ export default function Hero() {
               </a>
             </motion.div>
 
-            {/* SUPPORTING CONVERSION MESSAGE */}
+            {/* SUPPORTING MESSAGE */}
             <motion.div
               variants={itemVariants}
               className="mt-5 flex items-center gap-2"
@@ -167,14 +162,14 @@ export default function Hero() {
               className="relative aspect-[4/3.8] overflow-hidden rounded-[24px] bg-[#E4E9DD] sm:aspect-[5/4.5] lg:aspect-[4/4.5]"
             >
               <img
-                src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1400&q=85"
-                alt="Athlete training in a sports fitness environment"
+                src="https://properphysicaltherapy.com/wp-content/uploads/2025/05/running-physical-therapy.png"
+                alt="Physiotherapist assessing a runner's movement during a sports injury assessment"
                 className="h-full w-full object-cover object-[50%_35%] transition-transform duration-700 hover:scale-105"
                 loading="eager"
                 fetchPriority="high"
               />
 
-              <div className="absolute inset-0 bg-gradient-to-t from-[#102F2B]/25 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#102F2B]/30 via-transparent to-transparent" />
             </motion.div>
 
             {/* FLOATING ASSESSMENT CARD */}
@@ -189,10 +184,7 @@ export default function Hero() {
             >
               <div className="flex items-center gap-3">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#B7E26B]/35">
-                  <Clock3
-                    size={21}
-                    className="text-[#0E4F4A]"
-                  />
+                  <Clock3 size={21} className="text-[#0E4F4A]" />
                 </div>
 
                 <div>
@@ -226,10 +218,7 @@ export default function Hero() {
                 className="flex items-center gap-3"
               >
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0E4F4A]/[0.07]">
-                  <Icon
-                    size={19}
-                    className="text-[#0E4F4A]"
-                  />
+                  <Icon size={19} className="text-[#0E4F4A]" />
                 </div>
 
                 <div>
@@ -245,7 +234,6 @@ export default function Hero() {
             );
           })}
         </motion.div>
-
       </div>
     </section>
   );

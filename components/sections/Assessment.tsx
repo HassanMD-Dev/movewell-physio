@@ -83,7 +83,7 @@ export default function Assessment() {
   return (
     <section
       id="assessment"
-      className="relative overflow-hidden bg-[#0E4F4A] px-5 py-24 sm:px-8 lg:px-12 lg:py-32"
+      className="relative overflow-hidden bg-[#0E4F4A] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
     >
       {/* Background decoration */}
       <div className="pointer-events-none absolute -right-40 -top-40 h-[450px] w-[450px] rounded-full border border-white/[0.07]" />
@@ -97,7 +97,7 @@ export default function Assessment() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7 }}
-          className="mx-auto mb-16 max-w-2xl text-center lg:mb-20"
+          className="mx-auto mb-12 max-w-2xl text-center sm:mb-14 lg:mb-16"
         >
           <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#B7E26B]/30 bg-[#B7E26B]/10 px-4 py-2 text-xs font-bold tracking-[0.16em] text-[#B7E26B]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#B7E26B]" />
@@ -109,7 +109,7 @@ export default function Assessment() {
             <span className="text-[#B7E26B]">recovery.</span>
           </h2>
 
-          <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-white/65 sm:text-lg">
+          <p className="mx-auto mt-5 max-w-xl text-base leading-8 text-white/65 sm:mt-6 sm:text-lg">
             Knowing where to start can be difficult. We make the process
             simple, with a clear assessment and a plan built around your goals.
           </p>
@@ -215,7 +215,7 @@ export default function Assessment() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="mt-16 flex flex-col items-center justify-between gap-6 rounded-2xl border border-white/10 bg-white/[0.06] p-7 sm:flex-row sm:p-9 lg:mt-20"
+          className="mt-12 flex flex-col items-center justify-between gap-6 rounded-2xl border border-white/10 bg-white/[0.06] p-6 sm:mt-14 sm:flex-row sm:p-9 lg:mt-16"
         >
           <div className="text-center sm:text-left">
             <h3 className="text-xl font-bold text-white sm:text-2xl">

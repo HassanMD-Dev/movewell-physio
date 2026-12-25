@@ -7,24 +7,24 @@ import { Quote, Star } from "lucide-react";
 const testimonials = [
   {
     quote:
-      "I finally understood what was causing my discomfort and had a clear plan for what to do next.",
-    name: "Patient One",
-    detail: "Running injury",
-    initials: "P1",
+      "The assessment helped me understand my running-related knee pain. I left with practical advice and a clearer idea of how to approach recovery.",
+    name: "Alex",
+    detail: "Runner · Knee pain",
+    image: "https://randomuser.me/api/portraits/men/32.jpg",
   },
   {
     quote:
-      "The assessment helped me understand my movement and gave me practical steps to work towards my goals.",
-    name: "Patient Two",
-    detail: "Gym-related injury",
-    initials: "P2",
+      "I appreciated how clearly everything was explained. The exercises felt manageable and gave me a useful starting point.",
+    name: "Sophie",
+    detail: "Gym enthusiast · Shoulder injury",
+    image: "https://randomuser.me/api/portraits/women/44.jpg",
   },
   {
     quote:
-      "Everything was explained clearly. I knew what to focus on and what my next steps should be.",
-    name: "Patient Three",
-    detail: "Back and neck pain",
-    initials: "P3",
+      "I had been struggling with lower back discomfort. The guidance helped me understand what movements to work on and how to progress.",
+    name: "Daniel",
+    detail: "Desk worker · Lower back pain",
+    image: "https://randomuser.me/api/portraits/men/75.jpg",
   },
 ];
 
@@ -46,15 +46,15 @@ const cardVariants = {
 
 export default function Testimonials() {
   return (
-    <section className="bg-white px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
+    <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
       <div className="mx-auto max-w-7xl">
-        {/* Heading */}
+        {/* Section heading */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="mx-auto mb-16 max-w-2xl text-center"
+          className="mx-auto mb-12 max-w-2xl text-center sm:mb-14 lg:mb-16"
         >
           <span className="inline-flex items-center gap-2 rounded-full border border-[#0E4F4A]/15 bg-[#0E4F4A]/5 px-4 py-2 text-xs font-bold tracking-[0.15em] text-[#0E4F4A]">
             PATIENT EXPERIENCES
@@ -71,7 +71,7 @@ export default function Testimonials() {
           </p>
         </motion.div>
 
-        {/* Cards */}
+        {/* Testimonial cards */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -81,7 +81,7 @@ export default function Testimonials() {
         >
           {testimonials.map((item, index) => (
             <motion.article
-              key={item.initials}
+              key={item.name}
               variants={cardVariants}
               whileHover={{ y: -7 }}
               transition={{ duration: 0.25 }}
@@ -99,9 +99,12 @@ export default function Testimonials() {
 
               <div className="mt-8 border-t border-[#173D39]/10 pt-6">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0E4F4A] text-xs font-bold text-[#B7E26B]">
-                    {item.initials}
-                  </div>
+                  <img
+                    src={item.image}
+                    alt={`Illustrative profile portrait for ${item.name}`}
+                    loading="lazy"
+                    className="h-12 w-12 rounded-full border-2 border-white object-cover shadow-sm"
+                  />
 
                   <div>
                     <h3 className="text-sm font-bold text-[#173D39]">
@@ -121,17 +124,21 @@ export default function Testimonials() {
           ))}
         </motion.div>
 
-        {/* Bottom note */}
+        {/* Bottom message */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mt-12 flex items-center justify-center gap-2 text-center text-sm text-[#64736F]"
+          className="mt-10 flex items-center justify-center gap-2 text-center text-sm text-[#64736F] sm:mt-12"
         >
           <Star size={16} className="fill-[#B7E26B] text-[#0E4F4A]" />
           Your recovery journey starts with understanding your needs.
         </motion.div>
+
+        <p className="mt-4 text-center text-xs leading-5 text-[#64736F]/80">
+          Illustrative sample testimonials and profile images for demonstration purposes.
+        </p>
       </div>
     </section>
   );

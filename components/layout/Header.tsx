@@ -14,6 +14,7 @@ const navLinks = [
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [hideStickyCTA, setHideStickyCTA] = useState(false);
 
   const closeMenu = () => setIsOpen(false);
 
@@ -30,6 +31,48 @@ export default function Header() {
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    const bookingSection = document.querySelector("#booking");
+    const footer = document.querySelector("footer");
+
+    const observedElements = [bookingSection, footer].filter(
+      (element): element is Element => element !== null
+    );
+
+    if (observedElements.length === 0) return;
+
+    const visibleElements = new Set<Element>();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            visibleElements.add(entry.target);
+          } else {
+            visibleElements.delete(entry.target);
+          }
+        });
+
+        setHideStickyCTA(visibleElements.size > 0);
+      },
+      {
+        threshold: 0.05,
+      }
+    );
+
+    observedElements.forEach((element) => observer.observe(element));
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    document.body.style.paddingBottom = "88px";
+
+    return () => {
+      document.body.style.paddingBottom = "";
     };
   }, []);
 
@@ -138,7 +181,13 @@ export default function Header() {
       </header>
 
       {/* MOBILE STICKY BOOKING CTA */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#173D39]/10 bg-[#F7F5EF]/95 p-3 backdrop-blur-xl lg:hidden">
+      <div
+        className={`fixed inset-x-0 bottom-0 z-40 border-t border-[#173D39]/10 bg-[#F7F5EF]/95 p-3 backdrop-blur-xl transition-all duration-300 lg:hidden ${
+          hideStickyCTA
+            ? "translate-y-full opacity-0 pointer-events-none"
+            : "translate-y-0 opacity-100"
+        }`}
+      >
         <a
           href="#booking"
           className="flex w-full items-center justify-center gap-2 rounded-full bg-[#B7E26B] px-6 py-4 text-sm font-bold text-[#173D39] shadow-sm transition-colors hover:bg-[#C8ED86]"
