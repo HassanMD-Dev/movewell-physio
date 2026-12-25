@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MoveWell Physiotherapy
+
+A modern, responsive landing page for a sports physiotherapy clinic based in Islington, London. Designed to help runners, gym enthusiasts, and active individuals understand their injuries and take the next step towards recovery.
+
+## Overview
+
+MoveWell is a clean, user-focused website concept built with a clinical yet energetic visual style. It features a floating navigation bar, interactive sections, responsive layouts, and a frontend appointment request form.
+
+## Features
+
+- Modern floating navigation with mobile menu
+- Responsive hero section with clear calls to action
+- Sports injury and condition overview
+- Step-by-step assessment process
+- Team and patient testimonial sections
+- Interactive FAQ accordion
+- Appointment request form with frontend validation
+- Animated UI elements and smooth transitions
+- Responsive footer with navigation and contact information
+
+## Tech Stack
+
+- **Framework:** Next.js
+- **Styling:** Tailwind CSS
+- **Language:** TypeScript
+- **Animations:** Framer Motion
+- **Icons:** Lucide React
 
 ## Getting Started
 
-First, run the development server:
+Clone the repository:
+
+```bash
+git clone https://github.com/YOUR-USERNAME/movewell-physio.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd movewell-physio
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+movewell-physio/
+├── app/
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+├── components/
+│   ├── layout/
+│   │   ├── Header.tsx
+│   │   └── Footer.tsx
+│   └── sections/
+│       ├── Hero.tsx
+│       ├── Conditions.tsx
+│       ├── Assessment.tsx
+│       ├── Team.tsx
+│       ├── Testimonials.tsx
+│       ├── FAQ.tsx
+│       └── Booking.tsx
+├── public/
+├── package.json
+└── README.md
+```
 
-## Learn More
+## Booking Form
 
-To learn more about Next.js, take a look at the following resources:
+The appointment request form currently operates on the frontend only. It includes basic form validation and a success state but does not submit data to a backend or create actual appointments.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Status
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Frontend development completed. Deployment, performance testing, and final content verification are the next steps.
 
-## Deploy on Vercel
+## Disclaimer
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This is a website concept developed for portfolio and demonstration purposes. Clinic contact details, staff information, and testimonials should be verified and replaced with authentic information before production use.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+**Built with Next.js, Tailwind CSS, and Framer Motion.**
